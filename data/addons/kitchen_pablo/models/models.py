@@ -21,3 +21,44 @@ class Dish(models.Model):
 
     name = fields.Char(string="nombre")
     description = fields.Char(string="descripción")
+    price = fields.Float(
+        string="precio",
+        required=True,
+        help="Precio del plato"
+    )
+
+    preparation_time = fields.Integer(
+        string="Tiempo de preparación",
+        help="Tiempo de preparación del plato"
+
+    )
+
+    available = fields.Boolean(
+        string="Disponible",
+        help="Disponibilidad del plato"
+
+    )
+
+    category_id  = fields.Many2one(
+        'kitchen_pablo.category',
+        string="Categorías",
+        ondelete='set null'
+    )
+
+
+class Category (models.Model):
+    _name = 'kitchen_pablo.category'
+    _description = 'Categoría de los platos'
+
+    name = fields.Char(
+        string="nombre",
+        required=True
+    )
+
+    dish_ids  = fields.One2many(
+        'kitchen_pablo.dish',
+        'category_id',
+        string="Platos de la categoría"
+    )
+
+    

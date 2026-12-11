@@ -1,2 +1,4 @@
 id,name,model_id,group_id/id,operation,domain
 access_task_user,tasks_pablo.task user,tasks_pablo.task,base.group_user,crud,
+access_sprints_user,tasks_pablo.sprint user,tasks_pablo.sprint,base.group_user,crud,
+access_technology_user,tasks_pablo.technology user,tasks_pablo.technology,base.group_user,crud,
