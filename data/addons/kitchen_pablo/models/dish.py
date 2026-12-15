@@ -92,7 +92,7 @@ class Dish(models.Model):
             if not dish.discount:
                 dish.final_price = dish.price_with_vat
             else:
-                dish.final_price = dish.price * (1 - dish.discount / 100.0)
+                dish.final_price = dish.price_with_vat * (1 - dish.discount / 100.0)
 
     
             
