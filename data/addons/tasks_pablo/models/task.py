@@ -1,4 +1,5 @@
 from odoo import models, fields, api
+from datetime import timedelta
 
 
 class Task(models.Model):
@@ -47,49 +48,24 @@ class Task(models.Model):
         help="Tecnologías que se usan en esta tarea"
     )
 
-    
-
-class Sprint(models.Model):
-    _name = 'tasks_pablo.sprint'
-    _description = 'Sprints del proyecto'
-
-    name = fields.Char(string="Nombre")
-    description = fields.Text(string="Descripción")
-
-    start_date = fields.Date(
-        string="Fecha de inicio",
-        required=True,
-        help="Introduce aquí la fecha de inicio del sprint"
+    # En la clase Task de models.py
+    code = fields.Char(
+        string="Código",
+        compute="_compute_code",
+        help="Código generado automáticamente a partir del sprint"
     )
 
-    end_date = fields.Date(
-        string="Fecha de finalización",
-        help="Introduce aquí la fecha de finalización del sprint"
-    )
+    # ********** CAMPOS COMPUTADOS **************
 
-    task_ids = fields.One2many(
-        'tasks_pablo.task',
-        'sprint_id',
-        string="Tareas del sprint"
-    )
+    @api.depends('sprint_id.name')
+    def _compute_code(self):
 
-class Technology(models.Model):
-    _name = 'tasks_pablo.technology'
-    _description = 'Sprints del proyecto'
+        print ("------------------- SELF: ",self,flush=True)
 
-    name = fields.Char(string="Nombre")
-    description = fields.Text(string="Descripción")
-
-
-    imagen = fields.Image(
-        string = "",
-        max_width=256,
-        max_height=256,
-        help="Logo de la tecnología"
-    )
-
-    task_ids = fields.Many2many(
-        'tasks_pablo.task',
-        string="Tareas",
-        help="Tareas en las que se usa esta tecnología"
-    )
+        for task in self:
+            if not task._origin.id:
+                task.code = False
+            elif not task.sprint_id:
+                task.code = "TSK_" + str(task._origin.id)
+            else:
+                task.code = task.sprint_id.name.upper() + "_" + str(task._origin.id)

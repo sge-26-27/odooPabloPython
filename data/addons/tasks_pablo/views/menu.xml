@@ -1,0 +1,21 @@
+<odoo>
+  <data>
+    
+    <!-- Top menu item -->
+    <menuitem name="Tareas Pablo" id="tasks_pablo.menu_root" sequence="-1"/>
+
+    <!-- menu categories -->
+    <menuitem name="Gestión" id="tasks_pablo.menu_1" parent="tasks_pablo.menu_root"/>
+
+    <!-- actions -->
+    <menuitem name="Tareas" id="tasks_pablo.menu_1_list" parent="tasks_pablo.menu_1"
+              action="tasks_pablo.action_window"/>
+
+    <menuitem name="Sprints" id="tasks_pablo.menu_2_list" parent="tasks_pablo.menu_1"
+              action="tasks_pablo.action_sprint"/>
+
+    <menuitem name="Tecnologías" id="tasks_pablo.menu_3_list" parent="tasks_pablo.menu_1"
+              action="tasks_pablo.action_technology"/>
+
+  </data>
+</odoo>

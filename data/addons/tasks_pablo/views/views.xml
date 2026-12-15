@@ -7,6 +7,7 @@
       <field name="model">tasks_pablo.task</field>
       <field name="arch" type="xml">
         <list>
+          <field name="code"/>
           <field name="name"/>
           <field name="description"/>
         </list>
@@ -20,6 +21,7 @@
         <form>
           <sheet>
             <group>
+              <field name="code"/>
               <field name="name"/>
               <field name="description"/>
             </group>
@@ -70,6 +72,7 @@
               <field name="name"/>
               <field name="description"/>
               <field name="start_date"/>
+              <field name="duration"/>
               <field name="end_date"/>
             </group>
             <field name="task_ids"/>

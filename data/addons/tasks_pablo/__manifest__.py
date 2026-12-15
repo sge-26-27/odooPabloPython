@@ -23,7 +23,11 @@ Esto va a ser el tutorial para aprender Odoo
     # always loaded
     'data': [
         'security/ir.access.csv',
-        'views/views.xml',
+        'views/task_views.xml',
+        'views/sprint_views.xml',
+        'views/technology_views.xml',
+        'views/menu.xml',
+
         #'views/templates.xml',
     ],
     # only loaded in demonstration mode
