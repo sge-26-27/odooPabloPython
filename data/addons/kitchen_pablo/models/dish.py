@@ -1,5 +1,8 @@
 from odoo import models, fields, api
+from odoo.exceptions import ValidationError
+import logging
 
+_logger = logging.getLogger(__name__)
 
 class Dish(models.Model):
     _name = 'kitchen_pablo.dish'
@@ -7,6 +10,11 @@ class Dish(models.Model):
 
     name = fields.Char(string="nombre")
     description = fields.Char(string="descripción")
+
+    _name_unique = models.Constraint(
+        'UNIQUE(name)',
+        "Ya existe un plato con ese nombre.")
+
     price = fields.Float(
         string="precio",
         required=True,
@@ -49,11 +57,18 @@ class Dish(models.Model):
         help="Precio final del plato"
     )
 
+
+    def _default_category(self):
+        category = self.env['kitchen_pablo.category'].search(
+            [('name', '=', 'Sin clasificar')],
+            limit=1)
+        return category
     
 
     category_id  = fields.Many2one(
         'kitchen_pablo.category',
         string="Categorías",
+        default=_default_category,
         ondelete='set null'
     )
 
@@ -95,4 +110,28 @@ class Dish(models.Model):
                 dish.final_price = dish.price_with_vat * (1 - dish.discount / 100.0)
 
     
-            
+    # ********** VALIDACIONES **************
+    @api.constrains('price')
+    def _check_price(self):
+        if(self.price < 0):
+            raise ValidationError(
+                "El precio debe de ser mayor a 0"
+            )
+
+    @api.constrains('preparation_time')
+    def _check_preparation_time(self):
+        for dish in self:
+            if dish.preparation_time and not 1 <= dish.preparation_time <= 240 or dish.preparation_time == 0:
+                raise ValidationError(
+                    "El tiempo de preparación debe de estar entre 1 y 240 minutos"
+                )
+
+    @api.constrains('discount')
+    def _check_discount(self):
+        for dish in self:
+            if dish.discount and not 0 <= dish.discount <= 100:
+                raise ValidationError(
+                    "El descuento debe de estar entre 0 y 100"
+                )
+    
+   
